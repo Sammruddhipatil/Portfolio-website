@@ -1,0 +1,376 @@
+:root {
+  --accent: #E05A47;
+  --accent-dark: #C94A38;
+  --bg-dark: #1A1A1A;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth anchor scrolling fallback when Lenis is inactive */
+html {
+  scroll-behavior: auto;
+}
+
+/* ===== 1. TOP SCROLL PROGRESS BAR (#E05A47) ===== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--accent);
+  z-index: 9999;
+  pointer-events: none;
+  will-change: width;
+}
+
+/* ===== 2. HERO PRELOADER CURTAIN ===== */
+.hero-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: var(--bg-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+.hero-preloader-line {
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* ===== 3. CUSTOM DUAL-RING MAGNETIC CURSOR (DESKTOP ONLY) ===== */
+@media (hover: hover) and (pointer: fine) {
+  .cursor-dot,
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .cursor-dot.is-active,
+  .cursor-ring.is-active {
+    opacity: 1;
+  }
+
+  .cursor-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+  }
+
+  .cursor-ring {
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid rgba(224, 90, 71, 0.6);
+    transition:
+      opacity 0.25s ease,
+      width 0.3s var(--ease-expo),
+      height 0.3s var(--ease-expo),
+      background-color 0.3s ease,
+      border-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #ffffff;
+  }
+
+  .cursor-ring.is-hover {
+    width: 64px;
+    height: 64px;
+    background: rgba(224, 90, 71, 0.16);
+    border-color: var(--accent);
+  }
+
+  .cursor-ring.is-view {
+    width: 78px;
+    height: 78px;
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 12px 28px rgba(224, 90, 71, 0.32);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring,
+  .floating-preview {
+    display: none !important;
+  }
+}
+
+/* ===== 4. HERO ENTRANCE & PARALLAX ELEMENTS ===== */
+.anim-navbar {
+  will-change: transform, opacity;
+}
+
+.anim-status-dot {
+  position: relative;
+}
+.anim-status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.45);
+  animation: animPulseRing 1.8s ease-out infinite;
+}
+
+@keyframes animPulseRing {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.hero-mask-wrap {
+  overflow: hidden;
+  display: inline-block;
+}
+
+.hero-portrait {
+  filter: grayscale(100%) drop-shadow(0 15px 30px rgba(0, 0, 0, 0.08));
+  transition: filter 0.65s var(--ease-expo);
+  will-change: transform, opacity, filter;
+}
+
+.hero-portrait:hover {
+  filter: grayscale(0%) drop-shadow(0 20px 36px rgba(0, 0, 0, 0.14)) !important;
+}
+
+/* ===== 5. MAGNETIC PILL BUTTONS WITH #E05A47 LIQUID FILL SWEEP ===== */
+.btn-magnetic {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.35s var(--ease-expo), border-color 0.35s var(--ease-expo), box-shadow 0.35s var(--ease-expo);
+  will-change: transform;
+}
+
+.btn-magnetic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: translateY(102%);
+  transition: transform 0.45s var(--ease-expo);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.btn-magnetic:hover {
+  color: #ffffff !important;
+  border-color: var(--accent) !important;
+  background-color: transparent;
+  box-shadow: 0 12px 26px rgba(224, 90, 71, 0.28);
+}
+
+.btn-magnetic:hover::before {
+  transform: translateY(0%);
+}
+
+/* Diagonal arrow nudge on hover */
+.anim-btn-arrow svg,
+.anim-btn-arrow .arrow {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-expo);
+}
+.anim-btn-arrow:hover svg,
+.anim-btn-arrow:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
+/* ===== 6. PAGE 2: CLIP-PATH CURTAIN WIPE & 3D TILT + GLARE ===== */
+.card-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform, clip-path;
+  clip-path: inset(100% 0% 0% 0%);
+  transition: box-shadow 0.4s var(--ease-expo), border-color 0.35s var(--ease-expo);
+}
+
+.card-tilt:hover {
+  box-shadow: 0 24px 48px -14px rgba(0, 0, 0, 0.14);
+  border-color: rgba(224, 90, 71, 0.35);
+}
+
+.card-tilt .anim-card-media {
+  transition: transform 0.6s var(--ease-expo);
+}
+.card-tilt:hover .anim-card-media {
+  transform: scale(1.04);
+}
+
+.card-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 20;
+  background: radial-gradient(
+    360px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.22),
+    rgba(224, 90, 71, 0.08) 38%,
+    transparent 70%
+  );
+  border-radius: inherit;
+}
+
+.card-tilt:hover .card-glare {
+  opacity: 1;
+}
+
+/* Modal pop-in */
+@media (prefers-reduced-motion: no-preference) {
+  .anim-modal-box {
+    animation: animModalPop 0.35s var(--ease-expo) forwards;
+  }
+}
+@keyframes animModalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ===== 7. PAGE 4 & 5: SERVICES ACCORDION, EXPERIENCE & CURSOR FLOATING PREVIEW ===== */
+.anim-service-row {
+  transition:
+    background-color 0.4s var(--ease-expo),
+    color 0.4s var(--ease-expo),
+    border-color 0.4s var(--ease-expo),
+    box-shadow 0.4s var(--ease-expo);
+}
+
+.anim-service-row:hover {
+  border-color: rgba(224, 90, 71, 0.55);
+}
+
+.anim-service-row:hover .service-row-number,
+.anim-service-row.active .service-row-number {
+  color: var(--accent) !important;
+}
+
+.anim-service-row:hover .service-arrow-circle {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+.anim-service-row.active {
+  background-color: var(--bg-dark);
+  color: #ffffff;
+  border-color: rgba(224, 90, 71, 0.6);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.28);
+}
+
+.anim-service-row.active .service-arrow-circle {
+  border-color: var(--accent) !important;
+  background-color: rgba(224, 90, 71, 0.16);
+  color: var(--accent) !important;
+}
+
+.anim-service-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-expo);
+}
+
+.anim-service-row.active .anim-service-body {
+  grid-template-rows: 1fr;
+}
+
+.anim-service-body-inner {
+  overflow: hidden;
+}
+
+.anim-service-arrow {
+  transition: transform 0.35s var(--ease-expo);
+}
+
+.anim-service-row.active .anim-service-arrow {
+  transform: rotate(45deg);
+}
+
+/* Experience rows terracotta hover highlight */
+.anim-experience-row {
+  transition: background-color 0.35s var(--ease-expo), border-color 0.35s var(--ease-expo);
+}
+
+.anim-experience-row:hover {
+  background-color: rgba(224, 90, 71, 0.05);
+  border-color: rgba(224, 90, 71, 0.55) !important;
+}
+
+.anim-experience-row .anim-exp-content {
+  transition: transform 0.35s var(--ease-expo);
+}
+
+.anim-experience-row:hover .anim-exp-content {
+  transform: translateX(8px);
+}
+
+.anim-experience-row:hover .exp-row-number,
+.anim-experience-row:hover .exp-company-title {
+  color: var(--accent) !important;
+}
+
+.anim-experience-row:hover .exp-arrow-circle {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background-color: rgba(224, 90, 71, 0.14);
+}
+
+/* Floating Cursor-Following Preview Card */
+.floating-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300px;
+  border-radius: 16px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.85) rotate(-4deg);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.42);
+  will-change: transform, opacity, left, top;
+}
+
+/* ===== 8. REDUCED MOTION SAFEGUARD ===== */
+@media (prefers-reduced-motion: reduce) {
+  .hero-preloader {
+    display: none !important;
+  }
+  .card-tilt {
+    clip-path: inset(0% 0% 0% 0%) !important;
+  }
+  .anim-status-dot::after {
+    animation: none !important;
+    display: none;
+  }
+  .cursor-dot,
+  .cursor-ring,
+  .floating-preview {
+    display: none !important;
+  }
+}

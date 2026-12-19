@@ -1,0 +1,13 @@
+{
+  "name": "samruddhi-patil-portfolio-monorepo",
+  "version": "1.0.0",
+  "description": "Full-Stack Developer Portfolio for Samruddhi Patil (Angular + Node.js)",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "build:frontend": "cd frontend && npm run build",
+    "build": "npm run build:frontend",
+    "postinstall": "cd frontend && npm install --legacy-peer-deps && cd ../backend && npm install"
+  }
+}

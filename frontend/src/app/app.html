@@ -1,0 +1,80 @@
+<!-- Top Scroll Progress Indicator (#E05A47) -->
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<!-- Hero Preloader Curtain (#E05A47 Line -> Vertical Reveal) -->
+<div class="hero-preloader" aria-hidden="true">
+  <div class="hero-preloader-line"></div>
+</div>
+
+<!-- Custom Magnetic Dual-Ring Cursor (Desktop Only) -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- Floating Cursor-Following Preview Card (Services & Experience Rows) -->
+<div class="floating-preview" aria-hidden="true">
+  <div *ngIf="floatingPreview() as fp" class="bg-[#1A1A1A] text-white p-4 rounded-2xl border border-[#E05A47]/50 shadow-2xl">
+    <div class="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3">
+      <div class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-[#E05A47]"></span>
+        <span class="w-2 h-2 rounded-full bg-white/30"></span>
+        <span class="w-2 h-2 rounded-full bg-white/20"></span>
+      </div>
+      <span class="text-[10px] font-mono font-bold tracking-wider uppercase text-[#E05A47]">
+        {{ fp.number }} • {{ fp.badge }}
+      </span>
+    </div>
+    <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-400 block mb-1">
+      {{ fp.label }}
+    </span>
+    <h4 class="text-sm font-extrabold font-display text-white leading-snug mb-1.5">
+      {{ fp.title }}
+    </h4>
+    <p class="text-[11px] text-neutral-300 leading-relaxed line-clamp-2 mb-3">
+      {{ fp.subtitle }}
+    </p>
+    <div class="flex flex-wrap gap-1">
+      <span *ngFor="let tag of fp.tags | slice:0:3" class="px-2 py-0.5 rounded-full text-[9px] font-mono bg-white/10 text-neutral-200 border border-white/10">
+        {{ tag }}
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation Header -->
+<app-navbar></app-navbar>
+
+<!-- Main Page Content Structure -->
+<main class="relative">
+  <!-- 01. Hero Section -->
+  <app-hero></app-hero>
+
+  <!-- 02. Selected Projects Showcase -->
+  <app-projects></app-projects>
+
+  <!-- 03. Technical Expertise & Categorized Skills -->
+  <app-skills></app-skills>
+
+  <!-- 04. Services Expandable Accordion -->
+  <app-services></app-services>
+
+  <!-- 05. Experience Timeline (Dark Theme Section) -->
+  <app-experience></app-experience>
+
+  <!-- 06. Education Academic Background -->
+  <app-education></app-education>
+
+  <!-- 07. Achievements & Hackathon Honors -->
+  <app-achievements></app-achievements>
+
+  <!-- 08. Detailed About Me with Portrait -->
+  <app-about></app-about>
+
+  <!-- 09. Multilingual Communication -->
+  <app-languages></app-languages>
+
+  <!-- 10. Contact Section & Direct Message Form -->
+  <app-contact></app-contact>
+</main>
+
+<!-- Footer -->
+<app-footer></app-footer>

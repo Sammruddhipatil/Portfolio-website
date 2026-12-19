@@ -1,0 +1,8 @@
+/* App-level specific layout constraints */
+:host {
+  display: block;
+  min-height: 100vh;
+  position: relative;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
